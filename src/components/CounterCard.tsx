@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Pencil, RotateCcw, Trash2, X, Target } from 'lucide-react';
 import type { Counter } from '@/types';
-import { COUNTER_COLORS } from '@/store';
 
 interface Props {
   counter: Counter;
@@ -13,7 +12,6 @@ interface Props {
   onDelete: () => void;
   onRename: (name: string) => void;
   onTarget: (target: number | null) => void;
-  onColor: (color: string) => void;
 }
 
 export default function CounterCard({
@@ -26,7 +24,6 @@ export default function CounterCard({
   onDelete,
   onRename,
   onTarget,
-  onColor,
 }: Props) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(counter.name);
@@ -261,19 +258,6 @@ export default function CounterCard({
           </button>
         </div>
 
-        <div className="mt-3 grid grid-cols-6 justify-items-center gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-1.5">
-          {COUNTER_COLORS.map((c) => (
-            <button
-              key={c}
-              onClick={() => onColor(c)}
-              aria-label={`Color ${c}`}
-              className={`h-3.5 w-3.5 rounded-full transition-transform sm:h-4 sm:w-4 hover:scale-125 ${
-                counter.color === c ? 'ring-2 ring-offset-2 ring-neutral-400 dark:ring-offset-black' : ''
-              }`}
-              style={{ backgroundColor: c }}
-            />
-          ))}
-        </div>
       </div>
     </div>
   );
