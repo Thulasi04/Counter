@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Download, History, Plus, RotateCcw, Settings2, Sigma, Undo2, Moon, Sun, BarChart3 } from 'lucide-react';
+import { Download, History, Plus, RotateCcw, Settings2, Sigma, Undo2, BarChart3 } from 'lucide-react';
 import CounterCard from '@/components/CounterCard';
 import AnalyticsPanel from '@/components/AnalyticsPanel';
 import SettingsPanel from '@/components/SettingsPanel';
@@ -31,10 +31,6 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
 
   const total = useMemo(() => counters.reduce((sum, c) => sum + c.count, 0), [counters]);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', settings.darkMode);
-  }, [settings.darkMode]);
 
   useEffect(() => {
     void setKeepAwake(settings.keepAwake);
@@ -115,11 +111,11 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900 transition-colors dark:bg-neutral-950 dark:text-neutral-100">
-      <header className="sticky top-0 z-20 border-b border-neutral-200/70 bg-white/85 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-900/85">
+    <div className="min-h-screen bg-black text-neutral-100">
+      <header className="sticky top-0 z-20 border-b border-neutral-800 bg-black/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-600 text-white shadow-sm">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-neutral-700 bg-neutral-950 text-white">
               <Sigma className="h-5 w-5" />
             </span>
             <div>
@@ -131,7 +127,7 @@ export default function App() {
           </div>
 
           <div className="order-3 w-full sm:order-2 sm:ml-6 sm:w-auto">
-            <div className="flex items-baseline gap-2 rounded-2xl bg-neutral-100 px-4 py-1.5 dark:bg-neutral-800">
+            <div className="flex items-baseline gap-2 rounded-2xl border border-neutral-800 bg-neutral-950 px-4 py-1.5">
               <span className="text-xs font-medium uppercase tracking-wide text-neutral-400">Total</span>
               <span className="text-2xl font-bold tabular-nums">{total}</span>
             </div>
@@ -177,7 +173,7 @@ export default function App() {
               title="Analytics"
               className={`rounded-xl p-2.5 transition-colors ${
                 showAnalytics
-                  ? 'bg-sky-50 text-sky-600 dark:bg-sky-900/40 dark:text-sky-400'
+                  ? 'bg-neutral-800 text-white'
                   : 'text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-200'
               }`}
             >
@@ -192,24 +188,16 @@ export default function App() {
               title="Settings"
               className={`rounded-xl p-2.5 transition-colors ${
                 showSettings
-                  ? 'bg-sky-50 text-sky-600 dark:bg-sky-900/40 dark:text-sky-400'
+                  ? 'bg-neutral-800 text-white'
                   : 'text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-200'
               }`}
             >
               <Settings2 className="h-5 w-5" />
             </button>
             <button
-              onClick={() => updateSettings({ darkMode: !settings.darkMode })}
-              aria-label="Toggle theme"
-              title="Theme"
-              className="rounded-xl p-2.5 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
-            >
-              {settings.darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            </button>
-            <button
               onClick={addCounter}
               disabled={counters.length >= MAX_COUNTERS}
-              className="flex items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-sky-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex items-center gap-1.5 rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-neutral-800 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Plus className="h-4 w-4" />
               <span className="hidden sm:inline">Add Counter</span>
@@ -251,7 +239,7 @@ export default function App() {
             </p>
             <button
               onClick={addCounter}
-              className="mt-5 flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sky-700"
+              className="mt-5 flex items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-neutral-800"
             >
               <Plus className="h-4 w-4" /> Add Counter
             </button>
@@ -266,7 +254,7 @@ export default function App() {
       </main>
 
       {toast && (
-        <div className="fixed bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-2xl bg-neutral-900 px-4 py-3 text-sm font-medium text-white shadow-xl dark:bg-neutral-800 dark:ring-1 dark:ring-neutral-700">
+        <div className="fixed bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-2xl bg-neutral-900 px-4 py-3 text-sm font-medium text-white shadow-xl dark:bg-neutral-950 dark:ring-1 dark:ring-neutral-700">
           <span>{toast}</span>
           {past.length > 0 && (
             <button
