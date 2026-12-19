@@ -137,7 +137,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="order-2 ml-auto flex items-center gap-2 sm:order-3">
+          <div className="order-2 ml-auto flex flex-wrap items-center justify-end gap-1 sm:order-3 sm:gap-2">
             <button
               onClick={() => {
                 undo();
@@ -218,7 +218,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <main className="mx-auto max-w-7xl px-2 py-4 sm:px-6 sm:py-6">
         {showSettings && (
           <div className="mb-6">
             <SettingsPanel
@@ -257,7 +257,7 @@ export default function App() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
             {counters.map((c) => (
               <CounterCard key={c.id} {...counterProps(c)} />
             ))}
