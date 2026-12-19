@@ -62,14 +62,14 @@ export default function AnalyticsPanel({ counters, history, onClose, onExport, i
   }
 
   return (
-    <section className="rounded-2xl border border-neutral-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+    <section className="rounded-2xl border border-neutral-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-black">
       <div className="flex flex-wrap items-center gap-2 border-b border-neutral-100 p-4 dark:border-neutral-800">
-        <div className="flex rounded-xl bg-neutral-100 p-1 dark:bg-neutral-800">
+        <div className="flex rounded-xl bg-neutral-100 p-1 dark:bg-neutral-950">
           <button
             onClick={() => setTab('charts')}
             className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
               tab === 'charts'
-                ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-700 dark:text-white'
+                ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-white'
                 : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
             }`}
           >
@@ -79,7 +79,7 @@ export default function AnalyticsPanel({ counters, history, onClose, onExport, i
             onClick={() => setTab('history')}
             className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
               tab === 'history'
-                ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-700 dark:text-white'
+                ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-white'
                 : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
             }`}
           >
@@ -88,12 +88,12 @@ export default function AnalyticsPanel({ counters, history, onClose, onExport, i
         </div>
 
         {tab === 'charts' && (
-          <div className="flex rounded-xl bg-neutral-100 p-1 dark:bg-neutral-800">
+          <div className="flex rounded-xl bg-neutral-100 p-1 dark:bg-neutral-950">
             <button
               onClick={() => setMode('bar')}
               className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                 mode === 'bar'
-                  ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-700 dark:text-white'
+                  ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-white'
                   : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
               }`}
             >
@@ -103,7 +103,7 @@ export default function AnalyticsPanel({ counters, history, onClose, onExport, i
               onClick={() => setMode('line')}
               className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                 mode === 'line'
-                  ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-700 dark:text-white'
+                  ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-white'
                   : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
               }`}
             >
@@ -115,7 +115,7 @@ export default function AnalyticsPanel({ counters, history, onClose, onExport, i
         <div className="ml-auto flex items-center gap-2">
           <button
             onClick={onExport}
-            className="flex items-center gap-1.5 rounded-xl bg-sky-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-sky-700"
+            className="flex items-center gap-1.5 rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
           >
             <Download className="h-4 w-4" /> CSV
           </button>
@@ -138,12 +138,12 @@ export default function AnalyticsPanel({ counters, history, onClose, onExport, i
           ) : mode === 'bar' ? (
             <ResponsiveContainer width="100%" height={320}>
               <BarChart data={barData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e5e5" className="dark:opacity-20" />
-                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#737373' }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#737373' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#262626" />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#a3a3a3' }} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#a3a3a3' }} />
                 <Tooltip
-                  cursor={{ fill: 'rgba(0,0,0,0.04)' }}
-                  contentStyle={{ borderRadius: 12, border: '1px solid #e5e5e5' }}
+                  cursor={{ fill: 'rgba(255,255,255,0.06)' }}
+                  contentStyle={{ backgroundColor: '#0a0a0a', borderRadius: 12, border: '1px solid #404040', color: '#f5f5f5' }} labelStyle={{ color: '#f5f5f5' }}
                 />
                 <Bar dataKey="count" radius={[8, 8, 0, 0]}>
                   {barData.map((d) => (
@@ -155,10 +155,10 @@ export default function AnalyticsPanel({ counters, history, onClose, onExport, i
           ) : (
             <ResponsiveContainer width="100%" height={320}>
               <LineChart data={lineData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e5e5" />
-                <XAxis dataKey="time" tick={{ fontSize: 11, fill: '#737373' }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#737373' }} />
-                <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #e5e5e5' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#262626" />
+                <XAxis dataKey="time" tick={{ fontSize: 11, fill: '#a3a3a3' }} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#a3a3a3' }} />
+                <Tooltip contentStyle={{ backgroundColor: '#0a0a0a', borderRadius: 12, border: '1px solid #404040', color: '#f5f5f5' }} labelStyle={{ color: '#f5f5f5' }} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
                 {counters.map((c) => (
                   <Line
@@ -188,7 +188,7 @@ export default function AnalyticsPanel({ counters, history, onClose, onExport, i
             </p>
           ) : (
             <table className="w-full text-left text-sm">
-              <thead className="sticky top-0 bg-neutral-50 text-xs uppercase tracking-wide text-neutral-400 dark:bg-neutral-800">
+              <thead className="sticky top-0 bg-neutral-50 text-xs uppercase tracking-wide text-neutral-400 dark:bg-neutral-950">
                 <tr>
                   <th className="px-4 py-2.5 font-medium">Counter</th>
                   <th className="px-4 py-2.5 font-medium">Action</th>
