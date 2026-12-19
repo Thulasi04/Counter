@@ -1,4 +1,4 @@
-import { Settings, X, Moon, Sun } from 'lucide-react';
+import { Settings, X, Undo2 } from 'lucide-react';
 import type { Settings as SettingsType } from '@/types';
 
 interface Props {
@@ -31,7 +31,7 @@ function Toggle({
         aria-checked={value}
         onClick={() => onChange(!value)}
         className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-          value ? 'bg-sky-600' : 'bg-neutral-300 dark:bg-neutral-600'
+          value ? 'bg-neutral-500' : 'bg-neutral-800'
         }`}
       >
         <span
@@ -69,7 +69,7 @@ function NumberField({
         max={max}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value === '' ? '' : Number(e.target.value))}
-        className="mt-1 w-28 rounded-xl border border-neutral-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-200 dark:border-neutral-600 dark:bg-neutral-800 dark:text-white dark:focus:ring-sky-800"
+        className="mt-1 w-28 rounded-xl border border-neutral-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-200 dark:border-neutral-600 dark:bg-neutral-950 dark:text-white dark:focus:ring-sky-800"
       />
     </label>
   );
@@ -77,7 +77,7 @@ function NumberField({
 
 export default function SettingsPanel({ settings, onChange, onClose }: Props) {
   return (
-    <section className="rounded-2xl border border-neutral-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+    <section className="rounded-2xl border border-neutral-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-black">
       <div className="flex items-center justify-between border-b border-neutral-100 p-4 dark:border-neutral-800">
         <h2 className="flex items-center gap-2 text-base font-semibold text-neutral-900 dark:text-white">
           <Settings className="h-4 w-4" /> Settings
@@ -141,17 +141,10 @@ export default function SettingsPanel({ settings, onChange, onClose }: Props) {
             value={settings.keepAwake}
             onChange={(v) => onChange({ keepAwake: v })}
           />
-          <Toggle
-            label={`Dark mode`}
-            description="Switch between light and dark theme"
-            value={settings.darkMode}
-            onChange={(v) => onChange({ darkMode: v })}
-          />
         </div>
       </div>
       <p className="border-t border-neutral-100 px-4 py-3 text-xs text-neutral-400 dark:border-neutral-800">
-        <Moon className="mr-1 inline h-3 w-3 dark:hidden" />
-        <Sun className="mr-1 hidden h-3 w-3 dark:inline" />
+        <Undo2 className="mr-1 inline h-3 w-3" />
         Tip: press Ctrl+Z (Cmd+Z on Mac) to undo your last action.
       </p>
     </section>
