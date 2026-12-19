@@ -21,7 +21,6 @@ export default function App() {
   const deleteCounter = useStore((s) => s.deleteCounter);
   const renameCounter = useStore((s) => s.renameCounter);
   const setTarget = useStore((s) => s.setTarget);
-  const setColor = useStore((s) => s.setColor);
   const updateSettings = useStore((s) => s.updateSettings);
   const resetAll = useStore((s) => s.resetAll);
   const undo = useStore((s) => s.undo);
@@ -107,7 +106,6 @@ export default function App() {
     onDelete: () => handleDelete(c.id),
     onRename: (name: string) => renameCounter(c.id, name),
     onTarget: (t: number | null) => setTarget(c.id, t),
-    onColor: (color: string) => setColor(c.id, color),
   });
 
   return (
