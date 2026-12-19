@@ -74,11 +74,11 @@ export default function CounterCard({
 
   return (
     <div
-      className="group relative min-w-0 rounded-2xl border border-neutral-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900"
+      className="group relative min-w-0 rounded-2xl border border-neutral-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-neutral-800 dark:bg-black"
       style={{ borderTop: `4px solid ${counter.color}` }}
     >
       {justReached && (
-        <div className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 animate-bounce whitespace-nowrap rounded-full bg-emerald-500 px-2 py-1 text-[10px] sm:px-3 sm:text-xs font-semibold text-white shadow-lg">
+        <div className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 animate-bounce whitespace-nowrap rounded-full border border-emerald-500 bg-black px-2 py-1 text-[10px] sm:px-3 sm:text-xs font-semibold text-emerald-400 shadow-lg">
           <Check className="mr-1 inline h-3 w-3" /> Target reached!
         </div>
       )}
@@ -99,12 +99,12 @@ export default function CounterCard({
                   }
                 }}
                 maxLength={40}
-                className="w-full min-w-0 rounded-lg border border-sky-300 bg-white px-2 py-1 text-base font-semibold text-neutral-900 outline-none focus:ring-2 focus:ring-sky-300 dark:border-sky-500 dark:bg-neutral-800 dark:text-white"
+                className="w-full min-w-0 rounded-lg border border-sky-300 bg-white px-2 py-1 text-base font-semibold text-neutral-900 outline-none focus:ring-2 focus:ring-sky-300 dark:border-neutral-600 dark:bg-neutral-950 dark:text-white"
               />
               <button
                 onClick={commitRename}
                 aria-label="Save name"
-                className="rounded-lg p-1.5 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/40"
+                className="rounded-lg p-1.5 text-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-900/40"
               >
                 <Check className="h-4 w-4" />
               </button>
@@ -122,7 +122,7 @@ export default function CounterCard({
           ) : (
             <button
               onClick={() => setEditing(true)}
-              className="flex w-full min-w-0 items-center gap-1 rounded-lg px-1 py-0.5 text-left text-sm sm:w-auto sm:flex-1 sm:gap-1.5 sm:text-base font-semibold text-neutral-800 transition-colors hover:text-sky-600 dark:text-neutral-100 dark:hover:text-sky-400"
+              className="flex w-full min-w-0 items-center gap-1 rounded-lg px-1 py-0.5 text-left text-sm sm:w-auto sm:flex-1 sm:gap-1.5 sm:text-base font-semibold text-neutral-800 transition-colors hover:text-sky-600 dark:text-neutral-100 dark:hover:text-white"
               title="Rename counter"
             >
               <span className="truncate">{counter.name}</span>
@@ -147,7 +147,7 @@ export default function CounterCard({
               <div className="flex items-center gap-1">
                 <button
                   onClick={onDelete}
-                  className="rounded-lg bg-red-500 px-2 py-1 text-xs font-semibold text-white hover:bg-red-600"
+                  className="rounded-lg border border-red-700 bg-red-950 px-2 py-1 text-xs font-semibold text-red-200 hover:bg-red-900"
                 >
                   Delete
                 </button>
@@ -172,7 +172,7 @@ export default function CounterCard({
         </div>
 
         {showTarget && (
-          <div className="mt-2 flex items-center gap-1.5 rounded-xl bg-neutral-50 p-2 dark:bg-neutral-800">
+          <div className="mt-2 flex items-center gap-1.5 rounded-xl bg-neutral-50 p-2 dark:bg-neutral-950">
             <input
               autoFocus
               type="number"
@@ -184,12 +184,12 @@ export default function CounterCard({
                 if (e.key === 'Enter') commitTarget();
                 if (e.key === 'Escape') setShowTarget(false);
               }}
-              className="min-w-0 flex-1 rounded-lg border border-neutral-300 sm:w-20 sm:flex-none bg-white px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-sky-300 dark:border-neutral-600 dark:bg-neutral-700 dark:text-white"
+              className="min-w-0 flex-1 rounded-lg border border-neutral-300 sm:w-20 sm:flex-none bg-white px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-sky-300 dark:border-neutral-600 dark:bg-neutral-950 dark:text-white"
             />
             <button
               onClick={commitTarget}
               aria-label="Save target"
-              className="rounded-lg p-1.5 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/40"
+              className="rounded-lg p-1.5 text-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-900/40"
             >
               <Check className="h-4 w-4" />
             </button>
@@ -202,7 +202,7 @@ export default function CounterCard({
           title={`Click to add ${step}`}
         >
           <span
-            className={`block bg-gradient-to-b from-neutral-900 to-neutral-700 break-all bg-clip-text text-4xl font-bold sm:text-6xl tabular-nums text-transparent transition-transform dark:from-white dark:to-neutral-300 ${
+            className={`block bg-gradient-to-b from-white to-neutral-200 break-all bg-clip-text text-4xl font-bold sm:text-6xl tabular-nums text-transparent transition-transform ${
               pulse ? 'scale-110' : 'scale-100'
             }`}
             style={{ transition: 'transform 0.15s' }}
@@ -237,7 +237,7 @@ export default function CounterCard({
             }}
             disabled={!allowNegative && counter.count - step < 0}
             aria-label="Decrement"
-            className="flex items-center justify-center rounded-xl bg-neutral-100 py-2.5 text-lg font-bold text-neutral-700 transition-all hover:bg-neutral-200 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
+            className="flex items-center justify-center rounded-xl border border-neutral-800 bg-neutral-100 py-2.5 text-lg font-bold text-neutral-700 transition-all hover:bg-neutral-200 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-neutral-950 dark:text-neutral-200 dark:hover:bg-neutral-700"
           >
             −
           </button>
@@ -247,15 +247,15 @@ export default function CounterCard({
               onReset();
             }}
             aria-label="Reset counter"
-            className="flex items-center justify-center rounded-xl bg-neutral-100 py-2.5 text-neutral-500 transition-all hover:bg-neutral-200 active:scale-95 dark:bg-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-700"
+            className="flex items-center justify-center rounded-xl border border-neutral-800 bg-neutral-100 py-2.5 text-neutral-500 transition-all hover:bg-neutral-200 active:scale-95 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-700"
           >
             <RotateCcw className="h-4 w-4" />
           </button>
           <button
             onClick={handleIncrement}
             aria-label="Increment"
-            className="flex items-center justify-center rounded-xl py-2.5 text-lg font-bold text-white transition-all hover:brightness-110 active:scale-95"
-            style={{ backgroundColor: counter.color }}
+            className="flex items-center justify-center rounded-xl border bg-neutral-950 py-2.5 text-lg font-bold text-white transition-all hover:bg-neutral-800 active:scale-95"
+            style={{ borderColor: counter.color }}
           >
             +
           </button>
@@ -268,7 +268,7 @@ export default function CounterCard({
               onClick={() => onColor(c)}
               aria-label={`Color ${c}`}
               className={`h-3.5 w-3.5 rounded-full transition-transform sm:h-4 sm:w-4 hover:scale-125 ${
-                counter.color === c ? 'ring-2 ring-offset-2 ring-neutral-400 dark:ring-offset-neutral-900' : ''
+                counter.color === c ? 'ring-2 ring-offset-2 ring-neutral-400 dark:ring-offset-black' : ''
               }`}
               style={{ backgroundColor: c }}
             />
