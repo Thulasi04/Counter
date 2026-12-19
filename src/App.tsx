@@ -117,7 +117,7 @@ export default function App() {
               <Sigma className="h-5 w-5" />
             </span>
             <div>
-              <h1 className="text-lg font-bold leading-tight">Multi Counter</h1>
+              <h1 className="text-lg font-bold leading-tight">RealWorks Counter</h1>
               <p className="text-[11px] leading-tight text-neutral-400">
                 {counters.length}/{MAX_COUNTERS} counters
               </p>
