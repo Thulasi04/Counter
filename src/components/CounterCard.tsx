@@ -96,7 +96,7 @@ export default function CounterCard({
                   }
                 }}
                 maxLength={40}
-                className="w-full min-w-0 rounded-lg border border-sky-300 bg-white px-2 py-1 text-base font-semibold text-neutral-900 outline-none focus:ring-2 focus:ring-sky-300 dark:border-neutral-600 dark:bg-neutral-950 dark:text-white"
+                className="w-full min-w-0 rounded-lg border border-neutral-300 bg-white px-2 py-1 text-base font-semibold text-neutral-900 outline-none focus:ring-2 focus:ring-white/70 dark:border-neutral-600 dark:bg-neutral-950 dark:text-white"
               />
               <button
                 onClick={commitRename}
@@ -119,7 +119,7 @@ export default function CounterCard({
           ) : (
             <button
               onClick={() => setEditing(true)}
-              className="flex w-full min-w-0 items-center gap-1 rounded-lg px-1 py-0.5 text-left text-sm sm:w-auto sm:flex-1 sm:gap-1.5 sm:text-base font-semibold text-neutral-800 transition-colors hover:text-sky-600 dark:text-neutral-100 dark:hover:text-white"
+              className="flex w-full min-w-0 items-center gap-1 rounded-lg px-1 py-0.5 text-left text-sm sm:w-auto sm:flex-1 sm:gap-1.5 sm:text-base font-semibold text-neutral-800 transition-colors hover:text-neutral-500 dark:text-neutral-100 dark:hover:text-white"
               title="Rename counter"
             >
               <span className="truncate">{counter.name}</span>
@@ -181,7 +181,7 @@ export default function CounterCard({
                 if (e.key === 'Enter') commitTarget();
                 if (e.key === 'Escape') setShowTarget(false);
               }}
-              className="min-w-0 flex-1 rounded-lg border border-neutral-300 sm:w-20 sm:flex-none bg-white px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-sky-300 dark:border-neutral-600 dark:bg-neutral-950 dark:text-white"
+              className="min-w-0 flex-1 rounded-lg border border-neutral-300 sm:w-20 sm:flex-none bg-white px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-white/70 dark:border-neutral-600 dark:bg-neutral-950 dark:text-white"
             />
             <button
               onClick={commitTarget}

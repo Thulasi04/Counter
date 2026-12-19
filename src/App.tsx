@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Download, History, Plus, RotateCcw, Settings2, Sigma, Undo2, BarChart3 } from 'lucide-react';
+import { Download, History, Plus, RotateCcw, Settings2, Undo2, BarChart3 } from 'lucide-react';
 import CounterCard from '@/components/CounterCard';
 import AnalyticsPanel from '@/components/AnalyticsPanel';
 import SettingsPanel from '@/components/SettingsPanel';
@@ -109,13 +109,19 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen bg-black text-neutral-100">
+    <div className="relative isolate min-h-screen bg-black text-neutral-100">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 grid place-items-center">
+        <img
+          src="/realworks-logo.png"
+          alt=""
+          className="w-[min(78vw,400px)] select-none opacity-[0.14]"
+          draggable={false}
+        />
+      </div>
       <header className="sticky top-0 z-20 border-b border-neutral-800 bg-black/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-neutral-700 bg-neutral-950 text-white">
-              <Sigma className="h-5 w-5" />
-            </span>
+            <img src="/realworks-logo.png" alt="" className="h-12 w-12 shrink-0 object-contain" />
             <div>
               <h1 className="text-lg font-bold leading-tight">RealWorks Counter</h1>
               <p className="text-[11px] leading-tight text-neutral-400">

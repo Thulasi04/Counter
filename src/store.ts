@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import type { AppState, Counter, HistoryEntry, Settings } from './types';
 
 export const COUNTER_COLORS = [
-  '#0ea5e9',
+  '#ffffff',
   '#10b981',
   '#f59e0b',
   '#ef4444',
@@ -37,15 +37,23 @@ interface Persisted {
   history: HistoryEntry[];
 }
 
+// Keep counters saved in older versions, but update their original blue accent.
+const normalizeColor = (color: string) =>
+  color?.toLowerCase() === '#0ea5e9' ? '#ffffff' : color;
+
 function loadPersisted(): Persisted {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) throw new Error('empty');
     const parsed = JSON.parse(raw) as Partial<Persisted>;
     return {
-      counters: Array.isArray(parsed.counters) ? parsed.counters : [],
+      counters: Array.isArray(parsed.counters)
+        ? parsed.counters.map((counter) => ({ ...counter, color: normalizeColor(counter.color) }))
+        : [],
       settings: { ...defaultSettings, ...(parsed.settings ?? {}), darkMode: true },
-      history: Array.isArray(parsed.history) ? parsed.history.slice(0, MAX_HISTORY) : [],
+      history: Array.isArray(parsed.history)
+        ? parsed.history.slice(0, MAX_HISTORY).map((entry) => ({ ...entry, color: normalizeColor(entry.color) }))
+        : [],
     };
   } catch {
     return { counters: [], settings: defaultSettings, history: [] };

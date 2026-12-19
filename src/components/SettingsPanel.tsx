@@ -69,7 +69,7 @@ function NumberField({
         max={max}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value === '' ? '' : Number(e.target.value))}
-        className="mt-1 w-28 rounded-xl border border-neutral-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-200 dark:border-neutral-600 dark:bg-neutral-950 dark:text-white dark:focus:ring-sky-800"
+        className="mt-1 w-28 rounded-xl border border-neutral-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-white focus:ring-2 focus:ring-white/50 dark:border-neutral-600 dark:bg-neutral-950 dark:text-white dark:focus:ring-white/50"
       />
     </label>
   );
