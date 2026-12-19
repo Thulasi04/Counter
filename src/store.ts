@@ -28,7 +28,7 @@ const defaultSettings: Settings = {
   sound: false,
   vibration: true,
   keepAwake: false,
-  darkMode: false,
+  darkMode: true,
 };
 
 interface Persisted {
@@ -44,7 +44,7 @@ function loadPersisted(): Persisted {
     const parsed = JSON.parse(raw) as Partial<Persisted>;
     return {
       counters: Array.isArray(parsed.counters) ? parsed.counters : [],
-      settings: { ...defaultSettings, ...(parsed.settings ?? {}) },
+      settings: { ...defaultSettings, ...(parsed.settings ?? {}), darkMode: true },
       history: Array.isArray(parsed.history) ? parsed.history.slice(0, MAX_HISTORY) : [],
     };
   } catch {
