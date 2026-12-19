@@ -74,19 +74,19 @@ export default function CounterCard({
 
   return (
     <div
-      className="group relative rounded-2xl border border-neutral-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900"
+      className="group relative min-w-0 rounded-2xl border border-neutral-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900"
       style={{ borderTop: `4px solid ${counter.color}` }}
     >
       {justReached && (
-        <div className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 animate-bounce rounded-full bg-emerald-500 px-3 py-1 text-xs font-semibold text-white shadow-lg">
+        <div className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 animate-bounce whitespace-nowrap rounded-full bg-emerald-500 px-2 py-1 text-[10px] sm:px-3 sm:text-xs font-semibold text-white shadow-lg">
           <Check className="mr-1 inline h-3 w-3" /> Target reached!
         </div>
       )}
 
-      <div className="p-4 sm:p-5">
-        <div className="flex items-start justify-between gap-2">
+      <div className="p-2.5 sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-1 sm:flex-nowrap sm:gap-2">
           {editing ? (
-            <div className="flex flex-1 items-center gap-1">
+            <div className="flex w-full min-w-0 items-center gap-1 sm:w-auto sm:flex-1">
               <input
                 autoFocus
                 value={draft}
@@ -122,15 +122,15 @@ export default function CounterCard({
           ) : (
             <button
               onClick={() => setEditing(true)}
-              className="flex items-center gap-1.5 rounded-lg px-1 py-0.5 text-left text-base font-semibold text-neutral-800 transition-colors hover:text-sky-600 dark:text-neutral-100 dark:hover:text-sky-400"
+              className="flex w-full min-w-0 items-center gap-1 rounded-lg px-1 py-0.5 text-left text-sm sm:w-auto sm:flex-1 sm:gap-1.5 sm:text-base font-semibold text-neutral-800 transition-colors hover:text-sky-600 dark:text-neutral-100 dark:hover:text-sky-400"
               title="Rename counter"
             >
               <span className="truncate">{counter.name}</span>
-              <Pencil className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-60" />
+              <Pencil className="h-3.5 w-3.5 shrink-0 opacity-60 transition-opacity sm:opacity-0 sm:group-hover:opacity-60" />
             </button>
           )}
 
-          <div className="flex shrink-0 items-center gap-0.5">
+          <div className="ml-auto flex shrink-0 items-center gap-0.5">
             <button
               onClick={() => setShowTarget((v) => !v)}
               aria-label="Set target"
@@ -184,7 +184,7 @@ export default function CounterCard({
                 if (e.key === 'Enter') commitTarget();
                 if (e.key === 'Escape') setShowTarget(false);
               }}
-              className="w-20 rounded-lg border border-neutral-300 bg-white px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-sky-300 dark:border-neutral-600 dark:bg-neutral-700 dark:text-white"
+              className="min-w-0 flex-1 rounded-lg border border-neutral-300 sm:w-20 sm:flex-none bg-white px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-sky-300 dark:border-neutral-600 dark:bg-neutral-700 dark:text-white"
             />
             <button
               onClick={commitTarget}
@@ -202,7 +202,7 @@ export default function CounterCard({
           title={`Click to add ${step}`}
         >
           <span
-            className={`block bg-gradient-to-b from-neutral-900 to-neutral-700 bg-clip-text text-6xl font-bold tabular-nums text-transparent transition-transform dark:from-white dark:to-neutral-300 ${
+            className={`block bg-gradient-to-b from-neutral-900 to-neutral-700 break-all bg-clip-text text-4xl font-bold sm:text-6xl tabular-nums text-transparent transition-transform dark:from-white dark:to-neutral-300 ${
               pulse ? 'scale-110' : 'scale-100'
             }`}
             style={{ transition: 'transform 0.15s' }}
@@ -219,7 +219,7 @@ export default function CounterCard({
                 style={{ width: `${progress}%`, backgroundColor: reached ? '#10b981' : counter.color }}
               />
             </div>
-            <div className="mt-1 flex justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
+            <div className="mt-1 flex flex-wrap justify-between gap-x-1 text-[10px] sm:text-[11px] text-neutral-500 dark:text-neutral-400">
               <span>{Math.round(progress)}%</span>
               <span>
                 target {counter.target}
@@ -229,7 +229,7 @@ export default function CounterCard({
           </div>
         )}
 
-        <div className="mt-3 grid grid-cols-3 gap-2">
+        <div className="mt-3 grid grid-cols-3 gap-1 sm:gap-2">
           <button
             onClick={() => {
               bump();
@@ -261,13 +261,13 @@ export default function CounterCard({
           </button>
         </div>
 
-        <div className="mt-3 flex items-center justify-center gap-1.5">
+        <div className="mt-3 grid grid-cols-6 justify-items-center gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-1.5">
           {COUNTER_COLORS.map((c) => (
             <button
               key={c}
               onClick={() => onColor(c)}
               aria-label={`Color ${c}`}
-              className={`h-4 w-4 rounded-full transition-transform hover:scale-125 ${
+              className={`h-3.5 w-3.5 rounded-full transition-transform sm:h-4 sm:w-4 hover:scale-125 ${
                 counter.color === c ? 'ring-2 ring-offset-2 ring-neutral-400 dark:ring-offset-neutral-900' : ''
               }`}
               style={{ backgroundColor: c }}
